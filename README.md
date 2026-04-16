@@ -1,40 +1,175 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 🧸 ELI5 Generator — AI Text Simplifier
 
-## Getting Started
+A simple and powerful web app that converts complex text into easy-to-understand language using AI.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 🚀 Overview
+
+The **ELI5 Generator** helps users quickly understand difficult content by simplifying it into clear, readable formats.
+
+Whether it's technical documentation, articles, or everyday text, this tool makes information more accessible.
+
+---
+
+## ✨ Features
+
+* 🔹 **ELI5 Mode (Explain Like I’m 5)**
+  Simplifies text using very basic language and real-life analogies.
+
+* 🔹 **Normal Mode**
+  Converts complex sentences into clear and professional language.
+
+* 🔹 **Summary Mode**
+  Generates short and concise summaries (1–2 lines).
+
+* 🔹 **AI-Powered Responses**
+  Uses Groq (LLaMA 3.3 70B) for fast and intelligent text simplification.
+
+* 🔹 **Instant Processing**
+  Get results in seconds.
+
+* 🔹 **Clean UI**
+  Simple and user-friendly interface.
+
+---
+
+## 🧠 How It Works
+
+1. User enters any complex text.
+2. User selects a mode (ELI5 / Normal / Summary).
+3. The app sends the text to an AI API.
+4. AI processes the text based on instructions.
+5. Simplified output is returned and displayed.
+
+---
+
+## ⚙️ Tech Stack
+
+* **Frontend:** Next.js (Page Router), React
+* **Styling:** CSS Modules
+* **Backend:** Next.js API Routes
+* **AI Integration:** Groq API (LLaMA 3.3 70B)
+
+---
+
+## 📂 Project Structure
+
+```
+root/
+│
+├── pages/
+│   ├── index.js              # Main UI page
+│   └── api/
+│       └── simplify.js       # API route (AI integration)
+│
+├── src/
+│   └── components/           # Reusable UI components
+│
+├── styles/
+│   └── Home.module.css       # Styling
+│
+└── .env.local                # API keys
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## 🔑 Environment Setup
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+Create a `.env.local` file in the root directory:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+```
+GROQ_API_KEY=your_api_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+> Get your API key from: https://console.groq.com/
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ▶️ Getting Started
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+1. Clone the repository:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```
+   git clone https://github.com/your-username/eli5-generator.git
+   ```
 
-## Deploy on Vercel
+2. Install dependencies:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```
+   npm install
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+3. Add your API key in `.env.local`
+
+4. Run the development server:
+
+   ```
+   npm run dev
+   ```
+
+5. Open in browser:
+
+   ```
+   http://localhost:3000
+   ```
+
+---
+
+## 🧪 Example
+
+### Input:
+
+```
+Microservices architecture enables scalability across distributed systems.
+```
+
+### Output (ELI5 Mode):
+
+```
+Think of it like building with Lego blocks. Each block works on its own, so you can change or grow parts easily.
+```
+
+---
+
+## 🎯 Use Cases
+
+* Understanding technical concepts
+* Simplifying documentation
+* Quick summaries of long content
+* Learning and teaching
+
+---
+
+## ⚠️ Limitations
+
+* Output quality depends on AI response
+* Requires internet connection
+* API usage may have rate limits
+
+---
+
+## 🚀 Future Improvements
+
+* Chat history support
+* Copy/share feature
+* Streaming responses (typing effect)
+* Multi-language support
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to fork the repo and submit a PR.
+
+---
+
+## 📜 License
+
+This project is open-source and available under the MIT License.
+
+---
+
+## 💡 Author
+
+Built with ❤️ to make knowledge simple and accessible for everyone.
