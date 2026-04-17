@@ -5,6 +5,7 @@ import InputBox from '../src/components/InputBox';
 import ModeSelector from '../src/components/ModeSelector';
 import ActionButtons from '../src/components/ActionButtons';
 import OutputBox from '../src/components/OutputBox';
+import { simplifyText } from '../src/lib/simplify';
 
 const LS_KEY = 'eli5_input';
 
@@ -36,32 +37,16 @@ const Home = () => {
 
   const handleSimplify = useCallback(async () => {
     if (!input.trim() || isLoading) return;
-
     setIsLoading(true);
+    setOutput('');
+    setReplacedWords([]);
 
-    try {
-      const res = await fetch('/api/simplify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: input, mode })
-      });
+    // Simulate a 1s processing delay for UX
+    await new Promise((res) => setTimeout(res, 1000));
 
-      const data = await res.json(); // ✅ FIXED
-
-      setOutput(data.result || 'No response');
-
-      if (data.result) {
-        setOutput(data.result);
-        setReplacedWords([]); // not needed anymore
-      } else {
-        setOutput('No response from AI');
-      }
-
-    } catch (err) {
-      console.error(err);
-      setOutput('Error processing request');
-    }
-
+    const { result, replacedWords: rw } = simplifyText(input, mode);
+    setOutput(result);
+    setReplacedWords(rw);
     setIsLoading(false);
   }, [input, mode, isLoading]);
 
@@ -72,31 +57,21 @@ const Home = () => {
     try { localStorage.removeItem(LS_KEY); } catch {}
   }, []);
 
-  const handleModeChange = useCallback(async (newMode) => {
+  const handleModeChange = useCallback((newMode) => {
     setMode(newMode);
-
-    if (!input.trim()) return;
-
-    setIsLoading(true);
-
-    try {
-      const res = await fetch('/api/simplify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: input, mode: newMode })
-      });
-
-      const data = await res.json();
-
-      setOutput(data.result || 'No response from AI');
-
-    } catch (err) {
-      console.error(err);
-      setOutput('Error processing request');
+    // Re-simplify if output exists
+    if (output && input.trim()) {
+      setIsLoading(true);
+      setOutput('');
+      setReplacedWords([]);
+      setTimeout(() => {
+        const { result, replacedWords: rw } = simplifyText(input, newMode);
+        setOutput(result);
+        setReplacedWords(rw);
+        setIsLoading(false);
+      }, 600);
     }
-
-    setIsLoading(false);
-  }, [input]);
+  }, [output, input]);
 
   return (
     <>
@@ -108,6 +83,9 @@ const Home = () => {
       </Head>
 
       <div className={styles.page}>
+        <div className={`${styles.orb} ${styles.orb1}`} />
+        <div className={`${styles.orb} ${styles.orb2}`} />
+        <div className={`${styles.orb} ${styles.orb3}`} />
         <div className={styles.container}>
 
           {/* Header */}

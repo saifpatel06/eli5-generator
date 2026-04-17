@@ -11,30 +11,51 @@ const OutputBox = ({ output, mode, isLoading, replacedWords }) => {
 
   const renderHighlightedOutput = (text, replacements) => {
     if (!text) return null;
-    if (!replacements || replacements.length === 0) {
-      return <span>{text}</span>;
-    }
-    // Build a map of original→replacement for tooltips
-    const repMap = {};
-    replacements.forEach(({ original, replacement }) => {
-      repMap[replacement.toLowerCase()] = original;
-    });
 
-    const parts = text.split(/(\S+)/g);
-    return parts.map((part, i) => {
-      const cleanWord = part.replace(/[^a-zA-Z]/g, '').toLowerCase();
-      if (repMap[cleanWord]) {
+    // Build replacement map
+    const repMap = {};
+    if (replacements && replacements.length > 0) {
+      replacements.forEach(({ original, replacement }) => {
+        repMap[replacement.toLowerCase()] = original;
+      });
+    }
+
+    // Split into tokens preserving whitespace
+    const tokens = text.split(/(\s+)/);
+    let wordIndex = 0;
+
+    return tokens.map((token, i) => {
+      if (/^\s+$/.test(token)) return token;
+
+      const currentIndex = wordIndex++;
+      // Cap delay so 200-word outputs don't wait 5+ seconds
+      const delay = Math.min(currentIndex * 0.022, 1.8);
+
+      const cleanWord = token.replace(/[^a-zA-Z]/g, '').toLowerCase();
+      const isReplaced = repMap[cleanWord];
+
+      if (isReplaced) {
         return (
           <span
             key={i}
-            className={styles.highlighted}
+            className={`${styles.animWord} ${styles.highlighted}`}
+            style={{ animationDelay: `${delay}s` }}
             title={`was: "${repMap[cleanWord]}"`}
           >
-            {part}
+            {token}
           </span>
         );
       }
-      return <span key={i}>{part}</span>;
+
+      return (
+        <span
+          key={i}
+          className={styles.animWord}
+          style={{ animationDelay: `${delay}s` }}
+        >
+          {token}
+        </span>
+      );
     });
   };
 
@@ -46,6 +67,7 @@ const OutputBox = ({ output, mode, isLoading, replacedWords }) => {
   if (isLoading) {
     return (
       <div className={styles.loadingWrapper}>
+        <div className={styles.loadingRing} />
         <div className={styles.loadingDots}>
           <div className={styles.dot} />
           <div className={styles.dot} />
